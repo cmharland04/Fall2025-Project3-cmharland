@@ -1,0 +1,96 @@
+﻿@model Fall2025_Project3_cmharland.Models.ViewModels.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>@Model.Movie.Title</h1>
+
+<div>
+    <h4>Movie</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Title)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.Title)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.IMDBLink)
+        </dt>
+        <dd class="col-sm-10">
+            <a href="@Model.Movie.IMDBLink" target="_blank" rel="noopener noreferrer">
+                View on IMDB
+            </a>
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Genre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.Genre)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.ReleaseYear)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.ReleaseYear)
+        </dd>
+        <dt class="col-sm-2">
+            Poster
+        </dt>
+        <dd class="col-sm-10">
+            <img src="@Url.Action("Poster", "Movies", new { id = Model.Movie.Id })"
+                 alt="Poster for @Model.Movie.Title"
+                 style="max-width:200px; height:auto; border-radius:6px;" />
+        </dd>
+    </dl>
+
+    <h3 class="mt-4">Actors in this Movie</h3>
+    @if (Model.Actors?.Any() == true)
+    {
+        <ul>
+            @foreach (var a in Model.Actors)
+            {
+                <li>@a.Name</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted">No actors linked.</p>
+    }
+
+    <h3 class="mt-4">AI Reviews & Sentiment</h3>
+
+    @if (Model.ReviewsWithSentiment.Any())
+    {
+        <h5>Average Sentiment: @Model.AverageSentiment.ToString("0.00")</h5>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>AI Review</th>
+                    <th>Sentiment</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.ReviewsWithSentiment)
+                {
+                    <tr>
+                        <td>@r.Review</td>
+                        <td>@r.Sentiment.ToString("0.00")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">No reviews generated.</p>
+    }
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Movie.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

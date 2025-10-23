@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section id="starter-section" class="starter-section section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Welcome to Fall2025_Project3_cmharland</h2>
+        <p>Explore Actor and Movie databases and view AI generated reviews for movies and AI generated tweets concerning actors, all with sentiment scores</p>
+    </div>
+
+    <div class="container" data-aos="fade-up">
+        <p>
+            This site allows you to:
+        </p>
+        <ul>
+            <li><strong>Browse Movies</strong> – View titles, genres, and release years, complete with posters and reviews.</li>
+            <li><strong>Explore Actors</strong> – Learn about each actor, see which movies they appear in, and analyze public sentiment.</li>
+            <li><strong>Connect Actors & Movies</strong> – Manage actor–movie relationships easily in one place.</li>
+        </ul>
+        <p>
+            Navigate using the menu above to get started, or choose a section below:
+        </p>
+
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <a asp-controller="Movies" asp-action="Index" class="btn btn-primary btn-lg w-100">
+                    View Movies
+                </a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <a asp-controller="Actors" asp-action="Index" class="btn btn-secondary btn-lg w-100">
+                    View Actors
+                </a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <a asp-controller="ActorMovies" asp-action="Index" class="btn btn-dark btn-lg w-100">
+                    Manage Links
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

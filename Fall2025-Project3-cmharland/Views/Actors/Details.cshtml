@@ -1,0 +1,103 @@
+﻿@model Fall2025_Project3_cmharland.Models.ViewModels.ActorDetailsViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Actor</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Actor.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Actor.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Actor.Gender)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Actor.Gender)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Actor.Age)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Actor.Age)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Actor.IMDBLink)
+        </dt>
+        <dd class = "col-sm-10">
+            <a href="@Model.Actor.IMDBLink" target="_blank" rel="noopener noreferrer">
+                        View on IMDB
+                    </a>
+        </dd>
+        <dt class="col-sm-2">
+            Photo
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Actor.Photo != null && Model.Actor.Photo.Length > 0)
+            {
+                <img src="@Url.Action("Photo", "Actors", new { id = Model.Actor.Id })"
+                     alt="Photo for @Model.Actor.Name"
+                     style="max-width:200px; height:auto; border-radius:6px;" />
+            }
+            else
+            {
+                <span class="text-muted">No photo uploaded.</span>
+            }
+        </dd>
+    </dl>
+
+    <h3 class="mt-3">Movies featuring @Model.Actor.Name</h3>
+    @if (Model.Movies?.Any() == true)
+    {
+        <ul>
+            @foreach (var m in Model.Movies)
+            {
+                <li>@m.Title (@m.ReleaseYear)</li>
+            }
+        </ul>
+    }
+    else
+    {
+
+        <p class="text-muted">No linked movies.</p>
+    }
+
+    <h3 class="mt-4">“Twitter” Feed (AI-generated)</h3>
+
+    @if (Model.Tweets?.Any() == true)
+    {
+        <h5>Overall Sentiment: @Model.AverageTweetSentiment.ToString("0.00")</h5>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Tweet</th>
+                    <th>Sentiment</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Tweets)
+                {
+                    <tr>
+                        <td><strong>@t.Username</strong>: @t.Text</td>
+                        <td>@t.Sentiment.ToString("0.00")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">No tweets generated.</p>
+    }
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Actor.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
